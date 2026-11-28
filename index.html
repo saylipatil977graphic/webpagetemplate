@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17243a">
+<title>AURELIA — Midnight Blue Fine Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17243a;--navy2:#22334d;--gold:#b9a7a0;--gold2:#d8c5a8;--cream:#f6f1eb;--white:#fffdfa;--muted:#aaa6a2;--line:#dcd5ce}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:#282a30;font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.announcement{background:var(--navy);color:#eee7df;text-align:center;padding:10px;font-size:9px;letter-spacing:2.2px;text-transform:uppercase}
+.header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6.5%;background:var(--white);position:sticky;top:0;z-index:10;border-bottom:1px solid #ece7e1}
+.logo{font:600 32px "Cormorant Garamond",serif;letter-spacing:5px;color:var(--navy)}.logo small{display:block;text-align:center;font:8px "DM Sans";letter-spacing:4px;margin-top:-3px}
+.nav{display:flex;gap:30px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.nav a:hover{color:#8d796f}.header-actions{display:flex;gap:18px;font-size:18px;color:var(--navy)}.menu-btn{display:none;border:0;background:none;font-size:22px;color:var(--navy)}
+.hero{height:min(78vw,760px);min-height:620px;position:relative;display:flex;align-items:center;background:var(--navy);overflow:hidden}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:brightness(.58) saturate(.78)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,25,43,.82),rgba(17,31,51,.35) 58%,rgba(17,31,51,.05))}
+.hero-copy{position:relative;z-index:1;color:#fff;margin-left:10%;max-width:530px}.eyebrow{font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold2)}.hero h1{font:500 clamp(58px,7vw,98px)/.9 "Cormorant Garamond",serif;margin:23px 0}.hero p{font-size:12px;line-height:2;max-width:370px;color:#e6e2df}.btn{display:inline-block;padding:15px 27px;border:1px solid var(--gold);color:inherit;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:22px;transition:.25s}.btn:hover{background:var(--gold);color:var(--navy)}
+.section{padding:90px 7%}.section-head{text-align:center;margin-bottom:40px}.section-head .eyebrow{color:#8f7c75}h2{font:500 clamp(38px,4vw,56px)/1.05 "Cormorant Garamond",serif;margin:12px 0;color:var(--navy)}.section-head p{color:#827b75;font-size:11px;letter-spacing:.4px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.category{position:relative;height:390px;overflow:hidden;background:#e8e1d9}.category img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.category:hover img{transform:scale(1.05)}.category:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(17,31,51,.5))}.category span{position:absolute;z-index:1;bottom:22px;left:20px;color:white;font:500 30px "Cormorant Garamond",serif}
+.model-banner{display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:var(--navy)}.model-banner img{width:100%;height:100%;min-height:570px;object-fit:cover;filter:saturate(.82)}.model-copy{padding:10%;display:flex;flex-direction:column;justify-content:center;color:#f7f1eb}.model-copy .eyebrow{color:var(--gold)}.model-copy h2{font-size:clamp(46px,5vw,68px);color:#fff}.model-copy p{color:#d0c9c2;font-size:12px;line-height:2;max-width:400px}.model-copy .btn{align-self:flex-start}
+.campaign{padding:88px 7%;background:#f2eee9}.campaign-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.campaign-card{position:relative;height:520px;overflow:hidden;background:#ddd}.campaign-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:saturate(.85)}.campaign-card:hover img{transform:scale(1.035)}.campaign-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,29,48,.78),transparent 60%)}.campaign-text{position:absolute;z-index:1;bottom:34px;left:34px;color:white}.campaign-text h3{font:500 42px "Cormorant Garamond";margin:8px 0}.campaign-text p{font-size:9px;letter-spacing:2px;text-transform:uppercase}.campaign-card.small{height:520px}
+.models{padding:90px 7%}.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.model-card img{width:100%;height:440px;object-fit:cover;display:block;filter:saturate(.84)}.model-card h3{font:500 27px "Cormorant Garamond";color:var(--navy);margin:15px 0 4px}.model-card p{font-size:9px;color:#8b817a;letter-spacing:1.4px;text-transform:uppercase;margin:0}
+.quote{padding:95px 10%;text-align:center;background:var(--navy);color:#f8f2ea}.quote blockquote{font:italic 36px/1.3 "Cormorant Garamond",serif;max-width:780px;margin:18px auto}.quote .eyebrow{color:var(--gold)}
+.newsletter{text-align:center;padding:78px 7%;background:#eae5df}.newsletter p{font-size:11px;color:#756d66}.newsletter form{display:flex;max-width:440px;margin:25px auto 0;border-bottom:1px solid #8c8177}.newsletter input{flex:1;border:0;background:transparent;padding:14px 4px;outline:0;font:11px "DM Sans"}.newsletter button{border:0;background:none;letter-spacing:1.5px;font-size:9px;text-transform:uppercase;color:var(--navy)}
+.footer{background:#101b2c;color:#d8d0c8;padding:55px 7% 25px}.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}.footer .logo{color:#f8f1e8}.footer p,.footer a{font-size:10px;line-height:2;color:#b3b0ad}.footer h4{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.copyright{border-top:1px solid #344052;margin-top:38px;padding-top:20px;font-size:8px;color:#999da3;letter-spacing:1px;display:flex;justify-content:space-between}
+@media(max-width:850px){.nav{gap:14px}.category-grid{grid-template-columns:repeat(2,1fr)}.category{height:330px}.footer-top{grid-template-columns:1fr 1fr}.model-banner{grid-template-columns:1fr}.model-banner img{min-height:430px;height:430px}.model-copy{padding:55px 8%}.campaign-grid{grid-template-columns:1fr}.campaign-card,.campaign-card.small{height:450px}.model-card img{height:340px}}
+@media(max-width:600px){.announcement{font-size:7px;letter-spacing:1.4px}.header{height:68px;padding:0 5%}.logo{font-size:27px}.nav{display:none}.menu-btn{display:block}.header-actions{gap:12px}.hero{height:660px;min-height:0;align-items:flex-end}.hero img{object-position:58% center}.hero-copy{margin:0 8% 60px}.hero h1{font-size:64px}.section,.models{padding:65px 5%}.category-grid{gap:10px}.category{height:250px}.category span{font-size:25px;left:14px;bottom:15px}.model-grid{grid-template-columns:1fr 1fr;gap:12px}.model-card img{height:270px}.model-card h3{font-size:22px}.campaign{padding:65px 5%}.campaign-card,.campaign-card.small{height:390px}.campaign-text{left:22px;bottom:24px}.campaign-text h3{font-size:34px}.quote blockquote{font-size:28px}.footer-top{grid-template-columns:1fr 1fr}.footer-top>div:first-child{grid-column:1/-1}.copyright{gap:10px;flex-direction:column}}
+.nav.show{display:flex;position:absolute;top:68px;left:0;right:0;background:#fffdfa;padding:22px 7%;flex-direction:column;border-bottom:1px solid var(--line)}
+
+<style>
+.more-campaigns{padding:82px 7%;background:#17243a;color:#f6f1eb}
+.more-campaigns .section-head h2{color:#fff}
+.more-campaigns .section-head p{color:#c7c1bb}
+.more-banner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.more-banner{height:440px;position:relative;overflow:hidden;background:#28364a}
+.more-banner img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.82);transition:transform .65s}
+.more-banner:hover img{transform:scale(1.05)}
+.more-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,34,.85),transparent 65%)}
+.more-banner-copy{position:absolute;z-index:1;left:24px;right:20px;bottom:25px;color:white}
+.more-banner-copy .eyebrow{color:#d5c3b8;font-size:8px}
+.more-banner-copy h3{font:500 34px/1.02 "Cormorant Garamond",serif;margin:9px 0}
+.more-banner-copy a{display:inline-block;margin-top:9px;font-size:8px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #c7b4a8;padding-bottom:6px}
+@media(max-width:850px){.more-banner-grid{grid-template-columns:1fr 1fr}.more-banner{height:390px}}
+@media(max-width:600px){.more-campaigns{padding:65px 5%}.more-banner-grid{grid-template-columns:1fr}.more-banner{height:390px}}
+</style>
+</head>
+<body>
+<div class="announcement">Complimentary shipping on orders above ₹15,000 · Crafted to be treasured</div>
+<header class="header"><button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav').classList.toggle('show')">☰</button><a class="logo" href="#home">AURELIA<small>FINE JEWELLERY</small></a>
+<nav class="nav"><a href="#collections">Collections</a><a href="#campaigns">Campaigns</a><a href="#more-stories">More stories</a><a href="#models">The Muse</a><a href="#story">Our Story</a></nav><div class="header-actions"><a href="#collections">⌕</a><a href="#newsletter">♙</a><a href="#newsletter">♧</a></div></header>
+<main>
+<section class="hero" id="home"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=2200&q=90" alt="Fine jewellery editorial"><div class="hero-copy"><div class="eyebrow">A new expression of timeless beauty</div><h1>Elegance,<br>in every light.</h1><p>Discover fine jewellery designed to become part of your story. Refined silhouettes, considered details and enduring allure.</p><a class="btn" href="#collections">Explore the collection</a></div></section>
+<section class="section" id="collections"><div class="section-head"><div class="eyebrow">A signature for every story</div><h2>Explore our collections</h2><p>Distinctive pieces. Enduring beauty.</p></div><div class="category-grid">
+<a class="category" href="#models"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="Necklaces"><span>Necklaces</span></a>
+<a class="category" href="#models"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" alt="Earrings"><span>Earrings</span></a>
+<a class="category" href="#models"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85" alt="Rings"><span>Rings</span></a>
+<a class="category" href="#models"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Bracelets"><span>Bracelets</span></a></div></section>
+<section class="model-banner" id="story"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=90" alt="Fashion model campaign"><div class="model-copy"><div class="eyebrow">Made for your moments</div><h2>Quiet luxury.<br>Lasting beauty.</h2><p>Every AURELIA creation is shaped by a love for craftsmanship. Designed to become part of your story, and stay with you for generations.</p><a class="btn" href="#campaigns">Discover our world</a></div></section>
+<section class="campaign" id="campaigns"><div class="section-head"><div class="eyebrow">The AURELIA edit</div><h2>Stories in every sparkle</h2><p>Discover our latest campaign moments.</p></div><div class="campaign-grid">
+<a class="campaign-card" href="#models"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90" alt="Luxury fashion campaign"><div class="campaign-text"><p>Campaign 01 · The midnight edit</p><h3>After the blue hour</h3><span class="eyebrow">Discover the story →</span></div></a>
+<a class="campaign-card small" href="#models"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=90" alt="Fashion editorial campaign"><div class="campaign-text"><p>Campaign 02 · Modern heirlooms</p><h3>Forever, reimagined</h3><span class="eyebrow">Discover the story →</span></div></a></div></section>
+
+<section class="more-campaigns" id="more-stories">
+  <div class="section-head">
+    <div class="eyebrow">More from the AURELIA world</div>
+    <h2>Discover the stories</h2>
+    <p>Fresh campaign moments for every kind of occasion.</p>
+  </div>
+  <div class="more-banner-grid">
+    <article class="more-banner">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1100&q=90" alt="Elegant fine jewellery close-up">
+      <div class="more-banner-copy"><div class="eyebrow">The signature collection</div><h3>Details that define you</h3><a href="#collections">Explore the edit →</a></div>
+    </article>
+    <article class="more-banner">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=90" alt="Elegant celebration and bridal editorial">
+      <div class="more-banner-copy"><div class="eyebrow">The celebration edit</div><h3>Made for your forever</h3><a href="#collections">Discover occasion pieces →</a></div>
+    </article>
+    <article class="more-banner">
+      <img src="https://images.unsplash.com/photo-1520962917967-232d6b8c4b28?auto=format&fit=crop&w=1100&q=90" alt="Luxury fashion editorial">
+      <div class="more-banner-copy"><div class="eyebrow">Everyday icons</div><h3>Every day, extraordinary</h3><a href="#collections">Find your favourite →</a></div>
+    </article>
+    <article class="more-banner">
+      <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1100&q=90" alt="Luxury watch and jewellery styling">
+      <div class="more-banner-copy"><div class="eyebrow">The art of gifting</div><h3>A little something timeless</h3><a href="#newsletter">Explore gifting →</a></div>
+    </article>
+    <article class="more-banner">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1100&q=90" alt="High fashion editorial model">
+      <div class="more-banner-copy"><div class="eyebrow">The evening edit</div><h3>Shine after sunset</h3><a href="#models">Meet the muses →</a></div>
+    </article>
+    <article class="more-banner">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=90" alt="Refined fashion editorial styling">
+      <div class="more-banner-copy"><div class="eyebrow">AURELIA essentials</div><h3>Timeless, by nature</h3><a href="#story">Our philosophy →</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="models" id="models"><div class="section-head"><div class="eyebrow">Faces of AURELIA</div><h2>Meet the muses</h2><p>Different expressions. One timeless point of view.</p></div><div class="model-grid">
+<div class="model-card"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Campaign muse"><h3>The modern classic</h3><p>Grace in simplicity</p></div>
+<div class="model-card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Campaign muse"><h3>The quiet romantic</h3><p>Softness with strength</p></div>
+<div class="model-card"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=85" alt="Campaign muse"><h3>The bold original</h3><p>Made to stand apart</p></div></div></section>
+<section class="quote"><div class="eyebrow">The AURELIA philosophy</div><blockquote>“Jewellery is not simply what you wear. It is the feeling, the memory, and the meaning you carry.”</blockquote><div class="eyebrow">An expression of you</div></section>
+<section class="newsletter" id="newsletter"><div class="eyebrow">A little note from us</div><h2>Be first to know.</h2><p>New collections, private previews and stories worth keeping.</p><form onsubmit="event.preventDefault();alert('Thank you for joining AURELIA.');"><input type="email" placeholder="Your email address" required aria-label="Email address"><button type="submit">Subscribe →</button></form></section>
+</main>
+<footer class="footer"><div class="footer-top"><div><a class="logo" href="#home">AURELIA<small>FINE JEWELLERY</small></a><p>Jewellery with meaning. Crafted for the moments that become memories.</p></div><div><h4>Explore</h4><a href="#collections">Collections</a><br><a href="#campaigns">Campaigns</a><br><a href="#models">The Muse</a></div><div><h4>Client care</h4><a href="#newsletter">Contact us</a><br><a href="#newsletter">Shipping & returns</a><br><a href="#newsletter">Care guide</a></div><div><h4>Follow along</h4><a href="#home">Instagram</a><br><a href="#home">Pinterest</a><br><a href="#home">Facebook</a></div></div><div class="copyright"><span>© 2026 AURELIA FINE JEWELLERY</span><span>AN EXPRESSION OF TIMELESS BEAUTY</span></div></footer>
+</body></html>
